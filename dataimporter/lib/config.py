@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
@@ -5,6 +6,11 @@ from typing import List, Optional
 from elasticsearch import Elasticsearch
 from pymongo import MongoClient
 from yaml import safe_load
+
+
+def _get_env_override(name, current_value):
+    env_var_name = f'DIMP_{name.upper()}'
+    return os.getenv(env_var_name, default=current_value)
 
 
 @dataclass
@@ -33,6 +39,8 @@ class PortalConfig:
     admin_user: str = 'admin'
 
     def __post_init__(self):
+        self.api_key = _get_env_override('portal_api_key', self.api_key)
+        self.dsn = _get_env_override('portal_dsn', self.dsn)
         if self.api_key is None and self.dsn is None:
             raise Exception('Portal config needs either API key or database URL.')
 

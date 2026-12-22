@@ -1,5 +1,6 @@
+import os
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 from elasticsearch import Elasticsearch
@@ -10,6 +11,7 @@ from dataimporter.lib.config import (
     ConfigLoadError,
     ElasticsearchConfig,
     MongoConfig,
+    PortalConfig,
     load,
 )
 
@@ -33,6 +35,19 @@ class TestMongoConfig:
     def test_get_client(self):
         client = MongoConfig().get_client()
         assert isinstance(client, MongoClient)
+
+
+class TestPortalConfig:
+    def test_env_overrides(self):
+        config_no_override = PortalConfig(url='http://localhost', api_key='1234')
+        assert config_no_override.api_key == '1234'
+
+        with patch.dict(os.environ, {'DIMP_PORTAL_API_KEY': 'abcd'}):
+            config_with_override = PortalConfig(url='http://localhost', api_key='1234')
+            assert config_with_override.api_key == 'abcd'
+
+            config_not_set = PortalConfig(url='http://localhost')
+            assert config_not_set.api_key == 'abcd'
 
 
 class TestConfig:
