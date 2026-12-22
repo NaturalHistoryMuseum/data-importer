@@ -76,7 +76,7 @@ def init(config: Config):
         },
     }
     url = f'{config.portal_config.url}/api/action/package_create'
-    api_key = get_api_key(config.portal_config.dsn, config.portal_config.admin_user)
+    api_key = get_api_key(config.portal_config)
     if api_key is None:
         console.log('No API key found, exiting')
     else:

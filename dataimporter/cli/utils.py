@@ -7,7 +7,7 @@ import psycopg
 from click import Context, Parameter
 from rich.console import Console
 
-from dataimporter.lib.config import Config, ConfigLoadError, load
+from dataimporter.lib.config import Config, ConfigLoadError, PortalConfig, load
 
 # environment variable name for config path setting
 CONFIG_ENV_VAR = 'DIMP_CONFIG'
@@ -66,18 +66,21 @@ with_config = partial(
 )
 
 
-def get_api_key(db_dsn: str, admin_user: str) -> Optional[str]:
+def get_api_key(portal_config: PortalConfig) -> Optional[str]:
     """
     Get the API key for the admin user and return it, or None if we can't get the key.
 
-    :param db_dsn: the database datasource name to connect to
-    :param admin_user: the name of the admin user to get the API key for
+    :param portal_config: the portal configuration
     :return: the API key
     """
-    with psycopg.connect(db_dsn) as connection:
+    if portal_config.api_key is not None:
+        return portal_config.api_key
+
+    with psycopg.connect(portal_config.dsn) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
-                'select apikey from public.user where name = %s;', (admin_user,)
+                'select apikey from public.user where name = %s;',
+                (portal_config.admin_user,),
             )
             row = cursor.fetchone()
             return None if row is None else row[0]

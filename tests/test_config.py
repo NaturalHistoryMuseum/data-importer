@@ -101,6 +101,7 @@ mongo:
   port: 27017
 portal:
   url: "http://10.0.11.20"
+  api_key: this-is-an-api-key
   dsn: 'postgres://ckan:password@db/ckan'
   admin_user: "admin"
         """
@@ -118,7 +119,37 @@ portal:
         assert config.mongo_config.host == 'test_mongo'
         assert config.mongo_config.port == 27017
         assert config.portal_config.url == 'http://10.0.11.20'
+        assert config.portal_config.api_key == 'this-is-an-api-key'
         assert config.portal_config.dsn == 'postgres://ckan:password@db/ckan'
         assert config.portal_config.admin_user == 'admin'
         assert config.bo_chunk_size == 100
         assert config.bo_worker_count == 4
+
+    def test_invalid_portal(self, tmp_path: Path):
+        raw_config = """
+data_path: '/test/data'
+dumps_path: '/test/dumps/'
+specimen_id: 'specimen'
+artefact_id: 'artefact'
+indexlot_id: 'indexlot'
+preparation_id: 'preparation'
+sg_prefix: 'test'
+iiif_base_url: 'https://not.a.real.domain.com/media'
+bo_chunk_size: 100
+bo_worker_count: 4
+elasticsearch:
+  hosts:
+    - 'http://test_es:9200'
+mongo:
+  host: test_mongo
+  port: 27017
+portal:
+  url: "http://10.0.11.20"
+                """
+        config_path = tmp_path / 'config.yml'
+        config_path.write_text(raw_config)
+
+        with pytest.raises(
+            ConfigLoadError, match='Portal config needs either API key or database URL.'
+        ):
+            load(config_path)

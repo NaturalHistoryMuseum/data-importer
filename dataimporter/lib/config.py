@@ -28,8 +28,13 @@ class MongoConfig:
 @dataclass
 class PortalConfig:
     url: str
-    dsn: str
-    admin_user: str
+    api_key: Optional[str] = None
+    dsn: Optional[str] = None
+    admin_user: str = 'admin'
+
+    def __post_init__(self):
+        if self.api_key is None and self.dsn is None:
+            raise Exception('Portal config needs either API key or database URL.')
 
 
 @dataclass
