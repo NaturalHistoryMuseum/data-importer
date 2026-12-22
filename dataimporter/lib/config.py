@@ -16,9 +16,30 @@ def _get_env_override(name, current_value):
 @dataclass
 class ElasticsearchConfig:
     hosts: List[str] = field(default_factory=lambda: ['http://localhost:9200'])
+    api_key: Optional[str] = None
+    username: str = 'elastic'
+    password: Optional[str] = None
+    certs: Optional[str] = None
+
+    def __post_init__(self):
+        self.api_key = _get_env_override('elasticsearch_api_key', self.api_key)
+        self.username = _get_env_override('elasticsearch_username', self.username)
+        self.password = _get_env_override('elasticsearch_password', self.password)
 
     def get_client(self) -> Elasticsearch:
-        return Elasticsearch(hosts=self.hosts)
+        es_opts = {'hosts': self.hosts}
+
+        # check for auth; prefer API key
+        if self.api_key is not None:
+            es_opts['api_key'] = self.api_key
+        elif self.password is not None:
+            es_opts['basic_auth'] = (self.username, self.password)
+
+        # set certs path if provided
+        if self.certs is not None:
+            es_opts['ca_certs'] = self.certs
+
+        return Elasticsearch(**es_opts)
 
 
 @dataclass

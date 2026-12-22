@@ -20,6 +20,19 @@ class TestElasticsearchConfig:
     def test_defaults(self):
         config = ElasticsearchConfig()
         assert config.hosts == ['http://localhost:9200']
+        assert config.api_key is None
+        assert config.username == 'elastic'
+        assert config.password is None
+        assert config.certs is None
+
+    def test_env_overrides(self):
+        # not all of them
+        config_no_override = ElasticsearchConfig(api_key='1234')
+        assert config_no_override.api_key == '1234'
+
+        with patch.dict(os.environ, {'DIMP_ELASTICSEARCH_API_KEY': '5678'}):
+            config_with_override = ElasticsearchConfig(api_key='1234')
+            assert config_with_override.api_key == '5678'
 
     def test_get_client(self):
         client = ElasticsearchConfig().get_client()
