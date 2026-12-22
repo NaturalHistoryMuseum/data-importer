@@ -43,7 +43,22 @@ class TestMongoConfig:
     def test_defaults(self):
         config = MongoConfig()
         assert config.host == 'localhost'
-        assert config.port == 27017
+        assert config.port is None
+        assert config.database == 'sg'
+        assert config.uri is None
+        assert config.username is None
+        assert config.password is None
+        assert config.auth_mechanism is None
+        assert config.auth_source is None
+
+    def test_env_overrides(self):
+        # not all of them
+        config_no_override = MongoConfig(uri='1234')
+        assert config_no_override.uri == '1234'
+
+        with patch.dict(os.environ, {'DIMP_MONGO_URI': 'efgh'}):
+            config_with_override = MongoConfig(uri='1234')
+            assert config_with_override.uri == 'efgh'
 
     def test_get_client(self):
         client = MongoConfig().get_client()

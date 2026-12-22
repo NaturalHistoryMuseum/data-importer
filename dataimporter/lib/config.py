@@ -45,11 +45,40 @@ class ElasticsearchConfig:
 @dataclass
 class MongoConfig:
     host: str = 'localhost'
-    port: int = 27017
+    port: Optional[int] = None
     database: str = 'sg'
+    uri: Optional[str] = None
+    username: Optional[str] = None
+    password: Optional[str] = None
+    auth_mechanism: Optional[str] = None
+    auth_source: Optional[str] = None
+
+    def __post_init__(self):
+        self.uri = _get_env_override('mongo_uri', self.uri)
+        self.username = _get_env_override('mongo_username', self.username)
+        self.password = _get_env_override('mongo_password', self.password)
 
     def get_client(self) -> MongoClient:
-        return MongoClient(self.host, self.port)
+        mongo_opts = {}
+
+        if self.uri is not None:
+            mongo_opts['host'] = self.uri
+        else:
+            mongo_opts['host'] = self.host
+            if self.port is not None:
+                mongo_opts['port'] = self.port
+
+        # SCRAM auth
+        if self.auth_mechanism is not None and self.auth_mechanism.upper().startswith(
+            'SCRAM'
+        ):
+            mongo_opts['username'] = self.username
+            mongo_opts['password'] = self.password
+            mongo_opts['authMechanism'] = self.auth_mechanism.upper()
+            if self.auth_source is not None:
+                mongo_opts['authSource'] = self.auth_source
+
+        return MongoClient(**mongo_opts)
 
 
 @dataclass
