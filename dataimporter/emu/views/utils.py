@@ -58,8 +58,9 @@ MEDIA_COUNT_TARGET_FIELD = 'associatedMediaCount'
 
 def is_web_published(record: SourceRecord) -> bool:
     """
-    Checks if the record should be published on the Data Portal. If it should, returns
-    True, else False.
+    Checks if the record should be published on the Data Portal.
+
+    If it should, returns True, else False.
 
     :param record: the record to check
     :return: True if the record can be published on the Portal, False if not
@@ -69,8 +70,9 @@ def is_web_published(record: SourceRecord) -> bool:
 
 def is_valid_guid(record: SourceRecord) -> bool:
     """
-    Checks if the record has a valid GUID. If it does, returns True, else returns False.
+    Checks if the record has a valid GUID.
 
+    If it does, returns True, else returns False.
     :param record: the record to check
     :return: True if the record has a valid GUID, False if not
     """
@@ -112,10 +114,11 @@ def translate_collection_code(department: str) -> Optional[str]:
 
 def combine_text(lines: Iterable[str]) -> Optional[str]:
     """
-    Combines several lines of text together into a str and returns it. If the text
-    strips down to the empty string, None is returned. Only single \n characters are
-    inserted between lines even if there are multiple new lines between text in the
-    lines parameter.
+    Combines several lines of text together into a str and returns it.
+
+    If the text strips down to the empty string, None is returned. Only single \n
+    characters are inserted between lines even if there are multiple new lines between
+    text in the lines parameter.
 
     :param lines: a number of lines of text in an iterable of strs
     :return: the combined text or None if no text results after combining

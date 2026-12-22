@@ -79,9 +79,10 @@ def get_individual_count(record: SourceRecord) -> Optional[str]:
 
 def person_string_remover(value: str) -> Optional[str]:
     """
-    Given a value, remove any occurrences of "Person String" in it. If after removing
-    all "Person String" occurrences from the value there is no string left (after
-    stripping!) return None.
+    Given a value, remove any occurrences of "Person String" in it.
+
+    If after removing all "Person String" occurrences from the value there is no string
+    left (after stripping!) return None.
 
     I can't remember the EMu side reasons for this, but for a few fields which have
     people's names in, we get "Person String" inserted into values, and we need to
@@ -134,10 +135,12 @@ def get_all_non_person_strings(values: Iterable[str]) -> Optional[Tuple[str, ...
 
 def clean_determination_names(values: Iterable[str]) -> Optional[Tuple[str, ...]]:
     """
-    Clean the determination names field values. This is a special function which passes
-    the given values through the person string remover and then returns either None or a
-    tuple. This does essentially the same as reduce=False parameter on the
-    SourceRecord's get_all_values method but with the added person string removal.
+    Clean the determination names field values.
+
+    This is a special function which passes the given values through the person string
+    remover and then returns either None or a tuple. This does essentially the same as
+    reduce=False parameter on the SourceRecord's get_all_values method but with the
+    added person string removal.
 
     :param values: an iterable of values to clean
     :return: None if there are no values

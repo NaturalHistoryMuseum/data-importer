@@ -95,8 +95,9 @@ class View:
 
     def is_member(self, record: SourceRecord) -> FilterResult:
         """
-        Given a record, determine whether it is a member of this view. Return a
-        FilterResult with a success=True attribute if yes, otherwise return a
+        Given a record, determine whether it is a member of this view.
+
+        Return a FilterResult with a success=True attribute if yes, otherwise return a
         FilterResult with a success=False attribute and a reason describing why the
         record isn't a member of this view.
 
@@ -138,9 +139,10 @@ class View:
 
     def transform(self, record: SourceRecord) -> dict:
         """
-        Given a record, return a dict which will be ingested by Splitgill. This is
-        therefore likely to be the representation that makes it to the Data Portal. This
-        representation may include any data from linked views.
+        Given a record, return a dict which will be ingested by Splitgill.
+
+        This is therefore likely to be the representation that makes it to the Data
+        Portal. This representation may include any data from linked views.
 
         :param record: a SourceRecord object
         :return: a dict
@@ -149,8 +151,10 @@ class View:
 
     def find(self, ids: Iterable[str]) -> Iterable[SourceRecord]:
         """
-        Find all records matching the given ids and yield them. Records which are
-        deleted or not members of this view are not returned, they are silently skipped.
+        Find all records matching the given ids and yield them.
+
+        Records which are deleted or not members of this view are not returned, they are
+        silently skipped.
 
         :param ids: an iterable of IDs
         :return: yields SourceRecord objects
@@ -163,8 +167,10 @@ class View:
 
     def get(self, record_id: str) -> Optional[SourceRecord]:
         """
-        Get and return the record with the given ID. If the record can't be found, is
-        deleted, or isn't a member of this view, None is returned.
+        Get and return the record with the given ID.
+
+        If the record can't be found, is deleted, or isn't a member of this view, None
+        is returned.
 
         :param record_id: the record ID
         :return: None or a SourceRecord object
@@ -203,8 +209,9 @@ class View:
 
     def queue(self, records: List[SourceRecord]):
         """
-        Given a set of records, update the changed records queue in this view. This will
-        add any changed records to the queue, as well as any deletions.
+        Given a set of records, update the changed records queue in this view.
+
+        This will add any changed records to the queue, as well as any deletions.
 
         This method doesn't account for records that have changed view. I.e. were a
         member of this view and then changed to become a member of a different view.
@@ -321,8 +328,9 @@ class Ref:
 
     def get_value(self, record: SourceRecord) -> Optional[str]:
         """
-        Returns the first value in this field from the given record. If no values exist,
-        returns None.
+        Returns the first value in this field from the given record.
+
+        If no values exist, returns None.
 
         :param record: the record to get the value from
         :return: the value or None
@@ -439,8 +447,9 @@ def make_link(
     foreign_ref: Union[str, Ref],
 ) -> Link:
     """
-    Create a link between two views. This essentially creates a many-to-many link
-    between the two views allowing lookup of records from the owner to the foreign view
+    Create a link between two views.
+
+    This essentially creates a many-to-many link between the two views allowing lookup of records from the owner to the foreign view
     as part of record transformation, and the flow of updates from the foreign view back
     to the owner view when linked records change. Links can be self-referential.
 

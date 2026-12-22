@@ -42,8 +42,10 @@ class DB:
 
     def put(self, keys_and_values: Iterable[Tuple[bytes, bytes]]):
         """
-        Writes the given keys and values to the database. Both keys and values must be
-        bytes. This method intentionally takes an iterable so be careful with length!
+        Writes the given keys and values to the database.
+
+        Both keys and values must be bytes. This method intentionally takes an iterable
+        so be careful with length!
 
         :param keys_and_values: an iterable of 2-tuples representing the keys and values
         """
@@ -53,9 +55,11 @@ class DB:
 
     def purge(self, keys: Iterable[bytes]):
         """
-        Deletes the given keys from the database. Note this is a hard delete and the
-        keys are completed removed from the database. The keys must be bytes. This
-        method intentionally takes an iterable so be careful with length!
+        Deletes the given keys from the database.
+
+        Note this is a hard delete and the keys are completed removed from the database.
+        The keys must be bytes. This method intentionally takes an iterable so be
+        careful with length!
 
         :param keys: an iterable of bytes
         """
@@ -75,8 +79,9 @@ class DB:
 
     def __contains__(self, key: bytes) -> bool:
         """
-        Checks if the given bytes key is in this plyvel database. If it is returns True,
-        if not returns False.
+        Checks if the given bytes key is in this plyvel database.
+
+        If it is returns True, if not returns False.
 
         :param key: they bytes key to lookup
         :return: True if the database contains the key, False if not
@@ -85,8 +90,9 @@ class DB:
 
     def keys(self, **iterator_kwargs) -> Iterable[bytes]:
         """
-        Yields the keys from the database. By default, this is in lowest to highest
-        order.
+        Yields the keys from the database.
+
+        By default, this is in lowest to highest order.
 
         :param iterator_kwargs: any additional plyvel iterator kwargs
         :return: yields bytes keys
@@ -97,8 +103,9 @@ class DB:
 
     def values(self, **iterator_kwargs) -> Iterable[bytes]:
         """
-        Yields the values from the database. By default, this is in lowest to highest
-        order by key.
+        Yields the values from the database.
+
+        By default, this is in lowest to highest order by key.
 
         :param iterator_kwargs: any additional plyvel iterator kwargs
         :return: yields bytes values
@@ -109,8 +116,9 @@ class DB:
 
     def items(self, **iterator_kwargs) -> Iterable[Tuple[bytes, bytes]]:
         """
-        Yields the key, value pairs from the database. By default, this is in lowest to
-        highest order by key.
+        Yields the key, value pairs from the database.
+
+        By default, this is in lowest to highest order by key.
 
         :param iterator_kwargs: any additional plyvel iterator kwargs
         :return: yields 2-tuples of bytes key and bytes value
@@ -121,8 +129,9 @@ class DB:
 
     def size(self) -> int:
         """
-        Returns the count of the number of keys in the database. This is achieved by
-        iterating over the keys and counting them, one by one.
+        Returns the count of the number of keys in the database.
+
+        This is achieved by iterating over the keys and counting them, one by one.
 
         :return: the number of keys in the database
         """
@@ -168,9 +177,10 @@ class PutResult:
 
 def make_unpacker() -> msgpack.Unpacker:
     """
-    Creates a new msgpack Unpacker object and returns it. This unpacker uses
-    use_list=False which is faster and more importantly, required, as we assume list-
-    like data structures are stored as tuples in this lib.
+    Creates a new msgpack Unpacker object and returns it.
+
+    This unpacker uses use_list=False which is faster and more importantly, required, as
+    we assume list- like data structures are stored as tuples in this lib.
 
     :return: a new Unpacker object
     """
@@ -287,8 +297,10 @@ class Store:
 
     def has(self, record_id: str, allow_deleted: bool = False) -> bool:
         """
-        Checks whether the given record ID is in the store. If the record exists but has
-        been deleted, False is returned, unless allow_deleted is set to True.
+        Checks whether the given record ID is in the store.
+
+        If the record exists but has been deleted, False is returned, unless
+        allow_deleted is set to True.
 
         :param record_id: the record ID
         :param allow_deleted: whether to treat deleted records as extant or not
@@ -298,9 +310,10 @@ class Store:
 
     def put(self, records: List[SourceRecord]) -> PutResult:
         """
-        Given a list of records, add them to the database. This is essentially an
-        upsert, new records are inserted, existing records are just overridden, deleted
-        records are deleted.
+        Given a list of records, add them to the database.
+
+        This is essentially an upsert, new records are inserted, existing records are
+        just overridden, deleted records are deleted.
 
         The records are added in one transactional batch.
 
@@ -399,8 +412,9 @@ class Store:
 
     def purge(self, record_ids: Iterable[str]) -> int:
         """
-        Purges all the record data associated with the given record IDs. This is a hard
-        delete, for a soft delete, use the delete method.
+        Purges all the record data associated with the given record IDs.
+
+        This is a hard delete, for a soft delete, use the delete method.
 
         Extra warning: this is NOT the same as deleting a SourceRecord by setting its
         data property to an empty dict, this is a hard delete where the data is removed.
@@ -424,10 +438,11 @@ class Store:
 
     def redact(self, record_ids: Iterable[str], redaction_id: str) -> int:
         """
-        Add all the given record IDs to the redaction list for this store. The redaction
-        ID is stored for later retrieval if needed. This isn't expected to be an ID that
-        is represented in this system but perhaps can be looked up in a different system
-        to understand why the record has been redacted.
+        Add all the given record IDs to the redaction list for this store.
+
+        The redaction ID is stored for later retrieval if needed. This isn't expected to
+        be an ID that is represented in this system but perhaps can be looked up in a
+        different system to understand why the record has been redacted.
 
         :param record_ids: an iterable of record IDs to redact
         :param redaction_id: an identifier for why the records have been redacted
@@ -452,8 +467,9 @@ class Store:
 
     def get_redaction_id(self, record_id: str) -> Optional[str]:
         """
-        Retrieves the redaction ID associated with the given record ID. If the record is
-        not redacted, returns None.
+        Retrieves the redaction ID associated with the given record ID.
+
+        If the record is not redacted, returns None.
 
         :param record_id: the record ID
         :return: None if the record is not redacted, otherwise, returns the redaction ID
@@ -476,9 +492,10 @@ class Store:
 
     def create_index(self, field: str) -> 'Index':
         """
-        Creates a new index on the given field. If no existing data is found and there
-        is data in this database, the index will also be populated and therefore this
-        may take a bit of time.
+        Creates a new index on the given field.
+
+        If no existing data is found and there is data in this database, the index will
+        also be populated and therefore this may take a bit of time.
 
         :param field: the field to create the index on
         :return: an Index object representing the index
@@ -501,8 +518,9 @@ class Store:
 
     def populate_index(self, field: str, clear_first: bool = False):
         """
-        Populate the index on the given field. If clear_first is True, empties the index
-        first.
+        Populate the index on the given field.
+
+        If clear_first is True, empties the index first.
 
         :param field: the indexed field
         :param clear_first: whether to delete the index's data first
@@ -674,16 +692,18 @@ class ChangeQueue:
 
     def put_many(self, records: List[SourceRecord]):
         """
-        Update the queue with the given records. The IDs are added in a transaction.
+        Update the queue with the given records.
 
+        The IDs are added in a transaction.
         :param records: the records that have changed
         """
         self.put_many_ids([record.id for record in records])
 
     def put_many_ids(self, record_ids: List[str]):
         """
-        Update the queue with the given record IDs. The IDs are added in a transaction.
+        Update the queue with the given record IDs.
 
+        The IDs are added in a transaction.
         :param record_ids: the record IDs that have changed
         """
         self.db.put((record_id.encode('utf-8'), b'') for record_id in record_ids)

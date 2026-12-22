@@ -59,9 +59,11 @@ class ImporterAlreadyRunning(Exception):
 @contextmanager
 def use_importer(config: Config) -> Generator['DataImporter', Any, None]:
     """
-    Creates a new DataImporter instance and yields it. Only one instance of the
-    DataImporter class can operate on a given data directory at one time and this
-    function will raise an ImporterAlreadyRunning exception if that is detected.
+    Creates a new DataImporter instance and yields it.
+
+    Only one instance of the DataImporter class can operate on a given data directory at
+    one time and this function will raise an ImporterAlreadyRunning exception if that is
+    detected.
 
     :param config: the config
     """
@@ -173,8 +175,9 @@ class DataImporter:
 
     def get_store(self, name: str) -> Store:
         """
-        Get the store with the given name. If the store doesn't exist, a StoreNotFound
-        exception is raised.
+        Get the store with the given name.
+
+        If the store doesn't exist, a StoreNotFound exception is raised.
 
         :param name: the name of the store
         :return: the Store instance
@@ -186,8 +189,9 @@ class DataImporter:
 
     def get_view(self, name: str) -> View:
         """
-        Get the view with the given name. If the view doesn't exist, a ViewNotFound
-        exception is raised.
+        Get the view with the given name.
+
+        If the view doesn't exist, a ViewNotFound exception is raised.
 
         :param name: the name of the view
         :return: the View instance
@@ -199,10 +203,11 @@ class DataImporter:
 
     def get_database(self, view: Union[str, View]) -> SplitgillDatabase:
         """
-        Returns a new SplitgillDatabase instance for the given view. If the view doesn't
-        have an associated SplitgillDatabase name, then a ViewDoesNotHaveDatabase
-        exception is raised. If the view parameter is passed as a str and the view does
-        not exist, a ViewNotFound exception is raised.
+        Returns a new SplitgillDatabase instance for the given view.
+
+        If the view doesn't have an associated SplitgillDatabase name, then a
+        ViewDoesNotHaveDatabase exception is raised. If the view parameter is passed as
+        a str and the view does not exist, a ViewNotFound exception is raised.
 
         :param view: a View instance or a view's name
         :return: a SplitgillDatabase instance
@@ -215,8 +220,9 @@ class DataImporter:
 
     def queue_changes(self, records: Iterable[SourceRecord], store_name: str):
         """
-        Update the records in the store with the given name. The views based on the DB
-        that is being updated will also be updated.
+        Update the records in the store with the given name.
+
+        The views based on the DB that is being updated will also be updated.
 
         :param records: an iterable of records to queue
         :param store_name: the name of the store to update
@@ -288,8 +294,10 @@ class DataImporter:
         self, store_name: str, record_ids: List[str], redaction_id: str
     ) -> int:
         """
-        Deletes the given record IDs from the named DataDB. This doesn't delete any data
-        from the views, MongoDB, or Elasticsearch. This will need to be done manually.
+        Deletes the given record IDs from the named DataDB.
+
+        This doesn't delete any data from the views, MongoDB, or Elasticsearch. This
+        will need to be done manually.
 
         This operation should only be performed in extreme circumstances where we need
         to remove data that should never have been released and should not be searchable
@@ -306,8 +314,9 @@ class DataImporter:
 
     def release_records(self, up_to: int):
         """
-        Releases embargoed records from each store up to the given up_to value. Released
-        records queued to the views impacted.
+        Releases embargoed records from each store up to the given up_to value.
+
+        Released records queued to the views impacted.
 
         :param up_to: records with an embargo before this timestamp will be released
         """
@@ -365,8 +374,9 @@ class DataImporter:
 
     def force_merge(self, view_name: str) -> dict:
         """
-        Performs a force merge on the given view name's Elasticsearch indices. This may
-        take a while! This is good for cleaning up deleted documents.
+        Performs a force merge on the given view name's Elasticsearch indices.
+
+        This may take a while! This is good for cleaning up deleted documents.
 
         :param view_name:
         :return:
@@ -443,8 +453,9 @@ class EMuStatus:
 
     def get(self) -> date:
         """
-        Get the last date fully imported from EMu. If no status file is found, return
-        the constant FIRST_VERSION value.
+        Get the last date fully imported from EMu.
+
+        If no status file is found, return the constant FIRST_VERSION value.
 
         :return: a date
         """

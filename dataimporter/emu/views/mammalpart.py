@@ -26,7 +26,6 @@ class MammalPartView(View):
         :param record: the record to filter
         :return: a FilterResult object
         """
-
         if record.get_first_value('ColRecordType', lower=True) != 'mammal group part':
             return INVALID_TYPE
 
