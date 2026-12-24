@@ -22,7 +22,7 @@ class ElasticsearchConfig:
     certs: Optional[str] = None
 
     def __post_init__(self):
-        self.api_key = _get_env_override('elasticsearch_api_key', self.api_key)
+        self.api_key = _get_env_override('elasticsearch_apikey', self.api_key)
         self.username = _get_env_override('elasticsearch_username', self.username)
         self.password = _get_env_override('elasticsearch_password', self.password)
 
