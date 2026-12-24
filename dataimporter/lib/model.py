@@ -28,8 +28,9 @@ class SourceRecord:
 
     def __bool__(self) -> bool:
         """
-        Returns True if the record has data, False if not. This is the opposite of the
-        is_deleted property.
+        Returns True if the record has data, False if not.
+
+        This is the opposite of the is_deleted property.
 
         :return: True if the record has data, False if not.
         """
@@ -46,10 +47,11 @@ class SourceRecord:
 
     def __eq__(self, other: Any) -> bool:
         """
-        Compares any object to this record to determine if they are the same. If the
-        other object passed is a SourceRecord type object then the id and data fields
-        will be compared and if they are both the same as this record then True is
-        returned, otherwise False.
+        Compares any object to this record to determine if they are the same.
+
+        If the other object passed is a SourceRecord type object then the id and data
+        fields will be compared and if they are both the same as this record then True
+        is returned, otherwise False.
 
         If the other is not a SourceRecord, NotImplemented is returned.
 
@@ -66,8 +68,9 @@ class SourceRecord:
 
     def get_embargo(self) -> Optional[int]:
         """
-        Get the embargo date from this record if one exists. This will only return a
-        value for EMu records.
+        Get the embargo date from this record if one exists.
+
+        This will only return a value for EMu records.
 
         :return: the embargo date furthest in the future, or None if none is found
         """
@@ -86,16 +89,13 @@ class SourceRecord:
 
     def iter_all_values(self, *fields: str, clean: bool = True) -> Iterable[str]:
         """
-        Retrieves all the values from the given fields and yield them one by one. If
-        there are no values available, nothing is yielded. If there are values, each one
-        is yielded on its own. This means each value yielded will be a str, tuples are
-        yielded element by element. For example, with the data dict:
+        Retrieves all the values from the given fields and yield them one by one.
 
-            {
-              "x": ("a","b","c"),
-              "y": "d",
-              "z": ("e", "f")
-            }
+        If there are no values available, nothing is yielded. If there are values, each
+        one is yielded on its own. This means each value yielded will be a str, tuples
+        are yielded element by element. For example, with the data dict:
+
+        {   "x": ("a","b","c"),   "y": "d",   "z": ("e", "f") }
 
         calling iter_all_values("x", "y", "z") yields "a", "b", "c", "d", "e", and "f".
 
@@ -125,25 +125,23 @@ class SourceRecord:
         reduce: bool = True,
     ) -> Union[None, str, Tuple[str, ...]]:
         """
-        Retrieves all the values from the given fields and returns them. If there are no
-        values available, None is returned. If there is only one value (even if it's a
-        1-tuple) then the value is returned on its own. If there is more than one value,
-        a tuple of all the values is returned. This means that with the data dict:
+        Retrieves all the values from the given fields and returns them.
 
-            {
-              "x": ("a","b","c"),
-              "y": "d",
-              "z": ("e", "f")
-            }
+        If there are no values available, None is returned. If there is only one value
+        (even if it's a 1-tuple) then the value is returned on its own. If there is more
+        than one value, a tuple of all the values is returned. This means that with the
+        data dict:
+
+        {   "x": ("a","b","c"),   "y": "d",   "z": ("e", "f") }
 
         calling get_all_values("x", "y", "z") returns ("a", "b", "c", "d", "e", "f").
 
         :param fields: the fields to extract the values from
         :param clean: whether to remove empty strings (default: True)
-        :param reduce: whether to turn a 1 length tuple into a string or leave it as a
-                       1 length tuple. Defaults to True which will do this conversion.
+        :param reduce: whether to turn a 1 length tuple into a string or leave it as a 1
+            length tuple. Defaults to True which will do this conversion.
         :return: None if no values, a str if there's only one value, otherwise, a tuple
-                 of str containing all the values, in provided field order.
+            of str containing all the values, in provided field order.
         """
         values = tuple(self.iter_all_values(*fields, clean=clean))
         if len(values) == 0:
@@ -161,10 +159,11 @@ class SourceRecord:
         lower: bool = False,
     ) -> Optional[str]:
         """
-        Retrieves the first value present in the given fields. If the first field with a
-        value in contains a tuple not a str, then the first element of the tuple is
-        returned, not the tuple itself. The fields are iterated over in the order they
-        are provided until a value is found.
+        Retrieves the first value present in the given fields.
+
+        If the first field with a value in contains a tuple not a str, then the first
+        element of the tuple is returned, not the tuple itself. The fields are iterated
+        over in the order they are provided until a value is found.
 
         :param fields: the fields to extract a value from
         :param clean: whether to remove empty strings (default: True)

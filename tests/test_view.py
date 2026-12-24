@@ -200,12 +200,10 @@ class TestView:
             else:
                 return FilterResult(False, 'Not a member!')
 
-        """
-        This shouldn't really happen but it's possible we could end up modelling a
-        circular reference and we should avoid infinite loops if it happens. If it does
-        ever happen it's likely to be recordA -> recordB -> recordA but the quicker way
-        to check is by doing recordA -> recordA which is what this test tests.
-        """
+        # This shouldn't really happen but it's possible we could end up modelling a
+        # circular reference and we should avoid infinite loops if it happens. If it
+        # does ever happen it's likely to be recordA -> recordB -> recordA but the
+        # quicker way to check is by doing recordA -> recordA which is what this tests.
 
         # replace the view is_member method with our override
         view.is_member = is_member

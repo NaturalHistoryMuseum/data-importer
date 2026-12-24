@@ -58,8 +58,9 @@ MAPPED_SPECIMEN_FIELDS = [
 
 def is_on_loan(record: SourceRecord) -> bool:
     """
-    Checks if the given record is on loan or not. If it is, returns True.
+    Checks if the given record is on loan or not.
 
+    If it is, returns True.
     :param record: the source record
     :return: True if it is on loan, False otherwise
     """
@@ -243,10 +244,11 @@ class PreparationView(View):
 
 def get_preparation_process(record: SourceRecord) -> Optional[str]:
     """
-    Given a record, returns a value for the preparationProcess field. This value is
-    pulled from the EntPrePreparationMethod EMu field. The value of this field is
-    cleaned to remove the sometimes used prefix "killing agent" which we don't want to
-    nor need to expose on the Portal.
+    Given a record, returns a value for the preparationProcess field.
+
+    This value is pulled from the EntPrePreparationMethod EMu field. The value of this
+    field is cleaned to remove the sometimes used prefix "killing agent" which we don't
+    want to nor need to expose on the Portal.
 
     :return: the string value, or None if there is no EntPrePreparationMethod value
     """
@@ -259,9 +261,10 @@ def get_preparation_process(record: SourceRecord) -> Optional[str]:
 
 def get_purpose(record: SourceRecord) -> Optional[str]:
     """
-    Given a record, extract the purpose of specimen value from a note text field. We
-    don't know which note text field it will be because there's no note type, so we just
-    look for the first note text value which starts "purpose of specimen:".
+    Given a record, extract the purpose of specimen value from a note text field.
+
+    We don't know which note text field it will be because there's no note type, so we
+    just look for the first note text value which starts "purpose of specimen:".
 
     :param record: the record
     :return: the purpose value or None if it was not found

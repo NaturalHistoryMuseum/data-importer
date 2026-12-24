@@ -49,11 +49,11 @@ In a Python `dict` this might look like this:
 
 ```python
 {
-    "fieldA": "beans",
-    "fieldB": "arms",
-    "fieldC": ["4", "7"],
-    "fieldD": "",
-    "fieldE": "hello"
+    'fieldA': 'beans',
+    'fieldB': 'arms',
+    'fieldC': ['4', '7'],
+    'fieldD': '',
+    'fieldE': 'hello',
 }
 ```
 

@@ -95,8 +95,9 @@ class EMuDump:
     @property
     def size(self) -> int:
         """
-        Returns the size of the dump in bytes. This is the size of the compressed dump
-        file.
+        Returns the size of the dump in bytes.
+
+        This is the size of the compressed dump file.
 
         :return: the file size of the dump
         """

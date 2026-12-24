@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
@@ -7,29 +8,91 @@ from pymongo import MongoClient
 from yaml import safe_load
 
 
+def _get_env_override(name, current_value):
+    env_var_name = f'DIMP_{name.upper()}'
+    return os.getenv(env_var_name, default=current_value)
+
+
 @dataclass
 class ElasticsearchConfig:
     hosts: List[str] = field(default_factory=lambda: ['http://localhost:9200'])
+    api_key: Optional[str] = None
+    username: str = 'elastic'
+    password: Optional[str] = None
+    certs: Optional[str] = None
+
+    def __post_init__(self):
+        self.api_key = _get_env_override('elasticsearch_apikey', self.api_key)
+        self.username = _get_env_override('elasticsearch_username', self.username)
+        self.password = _get_env_override('elasticsearch_password', self.password)
 
     def get_client(self) -> Elasticsearch:
-        return Elasticsearch(hosts=self.hosts)
+        es_opts = {'hosts': self.hosts}
+
+        # check for auth; prefer API key
+        if self.api_key is not None:
+            es_opts['api_key'] = self.api_key
+        elif self.password is not None:
+            es_opts['basic_auth'] = (self.username, self.password)
+
+        # set certs path if provided
+        if self.certs is not None:
+            es_opts['ca_certs'] = self.certs
+
+        return Elasticsearch(**es_opts)
 
 
 @dataclass
 class MongoConfig:
     host: str = 'localhost'
-    port: int = 27017
+    port: Optional[int] = None
     database: str = 'sg'
+    uri: Optional[str] = None
+    username: Optional[str] = None
+    password: Optional[str] = None
+    auth_mechanism: Optional[str] = None
+    auth_source: Optional[str] = None
+
+    def __post_init__(self):
+        self.uri = _get_env_override('mongo_uri', self.uri)
+        self.username = _get_env_override('mongo_username', self.username)
+        self.password = _get_env_override('mongo_password', self.password)
 
     def get_client(self) -> MongoClient:
-        return MongoClient(self.host, self.port)
+        mongo_opts = {}
+
+        if self.uri is not None:
+            mongo_opts['host'] = self.uri
+        else:
+            mongo_opts['host'] = self.host
+            if self.port is not None:
+                mongo_opts['port'] = self.port
+
+        # SCRAM auth
+        if self.auth_mechanism is not None and self.auth_mechanism.upper().startswith(
+            'SCRAM'
+        ):
+            mongo_opts['username'] = self.username
+            mongo_opts['password'] = self.password
+            mongo_opts['authMechanism'] = self.auth_mechanism.upper()
+            if self.auth_source is not None:
+                mongo_opts['authSource'] = self.auth_source
+
+        return MongoClient(**mongo_opts)
 
 
 @dataclass
 class PortalConfig:
     url: str
-    dsn: str
-    admin_user: str
+    api_key: Optional[str] = None
+    dsn: Optional[str] = None
+    admin_user: str = 'admin'
+
+    def __post_init__(self):
+        self.api_key = _get_env_override('portal_apikey', self.api_key)
+        self.dsn = _get_env_override('portal_dsn', self.dsn)
+        if self.api_key is None and self.dsn is None:
+            raise Exception('Portal config needs either API key or database URL.')
 
 
 @dataclass

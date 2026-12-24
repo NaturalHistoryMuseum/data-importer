@@ -44,10 +44,11 @@ def get_changed_records(
     store: Store, gbif_username: str, gbif_password: str
 ) -> Iterable[SourceRecord]:
     """
-    Get a stream of the latest records from GBIF. This function will take time to
-    complete as it will request a new download of the NHM's specimen dataset on GBIF,
-    download it, and then stream the records from the downloaded CSV that have changed
-    compared to the ones in the data DB already.
+    Get a stream of the latest records from GBIF.
+
+    This function will take time to complete as it will request a new download of the
+    NHM's specimen dataset on GBIF, download it, and then stream the records from the
+    downloaded CSV that have changed compared to the ones in the data DB already.
 
     :param store: the GBIF Store
     :param gbif_username: a GBIF username for requesting the download
@@ -83,8 +84,10 @@ def get_changed_records(
 
 def request_download(gbif_username: str, gbif_password: str) -> str:
     """
-    Request a download of the NHM's specimen dataset from GBIF. To request a download we
-    need to be authenticated with GBIF, hence the username and password parameters.
+    Request a download of the NHM's specimen dataset from GBIF.
+
+    To request a download we need to be authenticated with GBIF, hence the username and
+    password parameters.
 
     :param gbif_username: GBIF account username
     :param gbif_password: GBIF account password
