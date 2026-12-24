@@ -30,7 +30,7 @@ class TestElasticsearchConfig:
         config_no_override = ElasticsearchConfig(api_key='1234')
         assert config_no_override.api_key == '1234'
 
-        with patch.dict(os.environ, {'DIMP_ELASTICSEARCH_API_KEY': '5678'}):
+        with patch.dict(os.environ, {'DIMP_ELASTICSEARCH_APIKEY': '5678'}):
             config_with_override = ElasticsearchConfig(api_key='1234')
             assert config_with_override.api_key == '5678'
 
@@ -70,7 +70,7 @@ class TestPortalConfig:
         config_no_override = PortalConfig(url='http://localhost', api_key='1234')
         assert config_no_override.api_key == '1234'
 
-        with patch.dict(os.environ, {'DIMP_PORTAL_API_KEY': 'abcd'}):
+        with patch.dict(os.environ, {'DIMP_PORTAL_APIKEY': 'abcd'}):
             config_with_override = PortalConfig(url='http://localhost', api_key='1234')
             assert config_with_override.api_key == 'abcd'
 
