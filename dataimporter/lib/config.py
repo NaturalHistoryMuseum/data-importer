@@ -89,7 +89,7 @@ class PortalConfig:
     admin_user: str = 'admin'
 
     def __post_init__(self):
-        self.api_key = _get_env_override('portal_api_key', self.api_key)
+        self.api_key = _get_env_override('portal_apikey', self.api_key)
         self.dsn = _get_env_override('portal_dsn', self.dsn)
         if self.api_key is None and self.dsn is None:
             raise Exception('Portal config needs either API key or database URL.')
